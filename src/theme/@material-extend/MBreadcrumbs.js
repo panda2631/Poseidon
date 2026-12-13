@@ -1,0 +1,95 @@
+import React from 'react';
+import PropTypes from 'prop-types';
+import NextLink from 'next/link';
+import { Typography, Box, Link, Breadcrumbs } from '@mui/material';
+
+// ----------------------------------------------------------------------
+
+const Separator = (
+  <Box
+    component="span"
+    sx={{
+      width: 4,
+      height: 4,
+      borderRadius: '50%',
+      bgcolor: 'text.disabled'
+    }}
+  />
+);
+
+function LinkItem({ link }) {
+  const { href, name, icon } = link;
+  return (
+    <Link
+      href={href}
+      key={name}
+      variant="body2"
+      component={NextLink}
+      sx={{
+        lineHeight: 2,
+        display: 'flex',
+        alignItems: 'center',
+        color: 'text.primary',
+        '& > div': { display: 'inherit' }
+      }}
+    >
+      {icon && (
+        <Box
+          sx={{
+            mr: 1,
+            '& svg': { width: 20, height: 20 }
+          }}
+        >
+          {icon}
+        </Box>
+      )}
+      {name}
+    </Link>
+  );
+}
+
+MBreadcrumbs.propTypes = {
+  links: PropTypes.array.isRequired,
+  activeLast: PropTypes.bool,
+  className: PropTypes.string
+};
+
+function MBreadcrumbs({ links, activeLast = false, className, ...other }) {
+  const currentLink = links[links.length - 1].name;
+
+  const listDefault = links.map((link) => (
+    <LinkItem key={link.name} link={link} />
+  ));
+  const listActiveLast = links.map((link) => (
+    <div key={link.name}>
+      {link.name !== currentLink ? (
+        <LinkItem link={link} />
+      ) : (
+        <Typography
+          variant="body2"
+          sx={{
+            maxWidth: 260,
+            overflow: 'hidden',
+            whiteSpace: 'nowrap',
+            color: 'text.disabled',
+            textOverflow: 'ellipsis'
+          }}
+        >
+          {currentLink}
+        </Typography>
+      )}
+    </div>
+  ));
+
+  return (
+    <Breadcrumbs
+      separator={Separator}
+      className={className}
+      {...other}
+    >
+      {activeLast ? listDefault : listActiveLast}
+    </Breadcrumbs>
+  );
+}
+
+export default MBreadcrumbs;

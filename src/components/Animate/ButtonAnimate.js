@@ -1,0 +1,34 @@
+'use client';
+
+import PropTypes from 'prop-types';
+import { motion } from 'framer-motion';
+import { Box } from '@mui/material';
+import { varSmallClick, varMediumClick } from './variants';
+
+// ----------------------------------------------------------------------
+
+ButtonAnimate.propTypes = {
+  mediumClick: PropTypes.bool,
+  children: PropTypes.node,
+  sx: PropTypes.oneOfType([PropTypes.object, PropTypes.array])
+};
+
+export default function ButtonAnimate({
+  mediumClick = false,
+  children,
+  sx,
+  ...other
+}) {
+  return (
+    <Box
+      component={motion.div}
+      whileTap="tap"
+      whileHover="hover"
+      variants={mediumClick ? varMediumClick : varSmallClick}
+      sx={{ display: 'inline-flex', ...sx }}
+      {...other}
+    >
+      {children}
+    </Box>
+  );
+}
