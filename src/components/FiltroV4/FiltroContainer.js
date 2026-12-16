@@ -1,4 +1,4 @@
-import tenant from '@/tenants';
+﻿import tenant from '@/tenants';
 //React
 import { useState } from "react";
 
@@ -57,7 +57,7 @@ const useStyles = makeStyles((theme) => ({
 
 
 export const FiltroContainer = ({ name, params, setParams, paramsFilter, setParamsFilter}) => {
-  const { _id: idUsuarioLogeado } = getUsuarioLogeado
+  const { _id: idUsuarioLogeado } = getUsuarioLogeado() || {}
 
   const classes = useStyles();
 
@@ -159,4 +159,5 @@ export const FiltroContainer = ({ name, params, setParams, paramsFilter, setPara
     </Grid>
   )
 }
+
 

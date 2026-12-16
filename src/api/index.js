@@ -90,6 +90,29 @@ export const getDocumentosDetail = async (numero_despacho) => {
   return response?.data;
 };
 
+export const getDespachosOperaciones = async (params) => {
+  const numero_despacho = params?.numero_despacho;
+  if (numero_despacho) {
+    try {
+      await clienteAxios.post('/despachos/search_detail', { numero_despacho });
+    } catch (e) {
+      // non-blocking; listado cloud sigue siendo la fuente principal
+    }
+  }
+  const response = await clienteAxiosCloud.post('/despachos/operador/search_by', params);
+  return { despachos: response.data.data, cantidad_despachos: response.data.cantidad_despachos };
+};
+
+export const postValidacionContenedores = async (payload) => {
+  const response = await clienteAxios.post('/despachos/validar_contenedores', payload);
+  return response.data;
+};
+
+export const postSubidaContenedores = async (payload) => {
+  const response = await clienteAxios.post('/despachos/subir_contenedores', payload);
+  return response.data;
+};
+
 // ---- Nave/calendar actions used by Home calendar modal ----
 export const putNave = async (nave) => {
   try {
@@ -147,7 +170,7 @@ export const updateArrayDespachos = async (despachos) => {
 };
 
 export const postComentario = async (apunte, numero_despacho) => {
-  const perfil = JSON.parse(localStorage.getItem('UserLogged'));
+  const perfil = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem('UserLogged') || 'null') : null;
   const id = perfil ? perfil._id : undefined;
   const tipoPerfil = perfil?.perfil?.nombre;
   const nuevoApunte = {

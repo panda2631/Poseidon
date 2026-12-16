@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
 //Material-ui
 import { makeStyles } from '@/utils/makeStylesCompat';
@@ -46,7 +46,7 @@ const useStyles = makeStyles((theme) => ({
 }));
 
 export const FiltroContainerRecepcion = ({ name, params, setParams, paramsFilter, setParamsFilter }) => {
-  const { _id: idUsuarioLogeado } = getUsuarioLogeado;
+  const { _id: idUsuarioLogeado } = getUsuarioLogeado() || {};
   const classes = useStyles();
 
   // Inicializar fechas
@@ -119,4 +119,5 @@ export const FiltroContainerRecepcion = ({ name, params, setParams, paramsFilter
     </Grid>
   );
 };
+
 
