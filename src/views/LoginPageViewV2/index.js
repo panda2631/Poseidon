@@ -25,7 +25,7 @@ import { styled } from '@mui/material/styles';
 
 import Page from '@/components/Page';
 import { MotionContainer, varFadeInDown } from '@/components/Animate';
-import clienteAxiosCloud from '@/config/axiosCloud';
+import axios from 'axios';
 import tenant from '@/tenants';
 import { versionMoya } from '@/components/versionMoya';
 import {
@@ -155,12 +155,8 @@ export default function LoginPageView() {
     setCargando(true);
     setButtonLoginEnabled(false);
 
-    clienteAxiosCloud
-      .post(
-        endpoints.login,
-        { email: trimmedUser, password },
-        { headers: { api_key: tenant.api?.apiKey } }
-      )
+    axios
+      .post('/api/auth/login', { email: trimmedUser, password })
       .then((result) => {
         const dataResponse = result.data;
         saveSession(dataResponse?.data);

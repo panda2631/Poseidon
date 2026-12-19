@@ -19,6 +19,7 @@ import {
 import CloseIcon from '@mui/icons-material/Close';
 import Swal from 'sweetalert2';
 import { timedSwal } from '@/helpers/swalHelpers';
+import { cloudEndpoint } from '@/config/axios';
 
 import useGetGrupos from '@/hooks/api/grupos/useGetGrupos';
 import useGetRecepcionResponsables from '@/hooks/api/home/useGetRecepcionResponsables';
@@ -112,7 +113,7 @@ export default function ModalMail({ open, onClose, numeroDespacho, docs }) {
                 observacion: observacion,
             };
 
-            const response = await fetch("https://southamerica-east1-workflow-back.cloudfunctions.net/carpeta_digital/enviar_bl", {
+            const response = await fetch(cloudEndpoint('/carpeta_digital/enviar_bl'), {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(solicitud),

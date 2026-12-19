@@ -187,3 +187,211 @@ export const postComentario = async (apunte, numero_despacho) => {
     return error;
   }
 };
+
+export const getDocumentosExpoDetail = async (numero_despacho) => {
+  try { return await clienteAxios.get('/expo/documentos/detalle-documentos/' + numero_despacho); } catch (e) { return null; }
+};
+
+const getLoggedUserId = () => {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    return JSON.parse(localStorage.getItem('UserLogged') || 'null')?._id;
+  } catch (e) {
+    return undefined;
+  }
+};
+
+export const getSolicitudesPagos = async (filtro) => {
+  try {
+    const _id = getLoggedUserId();
+    const response = await clienteAxios.post('pagos/search_by', { ...filtro, id: _id });
+    if (response.status === 200) {
+      return { data: response.data.result, count: response.data.cantidad_pagos };
+    }
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getPagosDuplicados = async (params) => {
+  try {
+    const response = await clienteAxios.post('pagos/search_by', params);
+    if (response.status === 200) {
+      return { data: response.data.result, count: 1 };
+    }
+    return { data: [], count: 1 };
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getConfirmacionesPagos = async (filtro) => {
+  try {
+    const _id = getLoggedUserId();
+    const response = await clienteAxiosCloud.post('/pagos/v2/search_by_totales', { ...filtro, id: _id });
+    if (response.status === 200) {
+      return {
+        data: response.data.result,
+        count: response.data.cantidad_pagos,
+        count_pedro: response.data.count_pedro,
+        count_angela: response.data.count_angela,
+        count_ramon: response.data.count_ramon,
+        count_arnoldo: response.data.count_arnoldo,
+        count_francisca: response.data.count_francisca
+      };
+    }
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getSolicitudesTraspaso = async (filtro) => {
+  try {
+    const _id = getLoggedUserId();
+    const response = await clienteAxiosCloud.post('/pagos/v2/traspaso/search_by', { ...filtro, id: _id });
+    if (response.status === 200) {
+      return { data: response.data.result, count: response.data.cantidad_pagos };
+    }
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getFacturasTraspaso = async (filtro) => {
+  try {
+    const _id = getLoggedUserId();
+    const response = await clienteAxiosCloud.post('/pagos/v2/search_by_detalle', { ...filtro, id: _id });
+    if (response.status === 200) {
+      return { data: response.data.result };
+    }
+    return { data: [] };
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getSolicitudesEditadasPagos = async (filtro) => {
+  try {
+    const _id = getLoggedUserId();
+    const response = await clienteAxios.post('pagos/search_by_aprobacion', { ...filtro, id: _id });
+    if (response.status === 200) {
+      return { data: response.data.result, count: response.data.cantidad_pagos };
+    }
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getAltoMonto = async (filtro) => {
+  try {
+    const response = await clienteAxios.post('/credenciales_pagos/validacion_alto_monto', filtro);
+    if (response.status === 200) {
+      return { data: response.data };
+    }
+  } catch (error) {
+    return error;
+  }
+};
+
+export const getDespachosPagados = async (filtro) => {
+  const numero_despacho = filtro?.numero_despacho;
+  if (numero_despacho) {
+    await clienteAxios.post('/despachos/search_detail', { numero_despacho });
+  }
+  const response = await clienteAxiosCloud.post('/despachos/tesoreria/search_by', filtro);
+  return response.data;
+};
+
+export const getDespachosPagadosDetail = async (filtro) => {
+  const responseDetail = await getProgresoDespacho(filtro);
+  if (responseDetail?.numeroDespacho) {
+    const responseSearchBy = await clienteAxiosCloud.post('/despachos/tesoreria/search_by', filtro);
+    return { despachos_pagados: responseSearchBy.data.data };
+  }
+};
+
+export const postSolicitudDocumentos = async (solicitud) => {
+  const response = await clienteAxios.post('/solicitud_documentos', solicitud);
+  return response.data;
+};
+
+export const putSolicitudDocumentos = async (solicitud) => {
+  const response = await clienteAxios.put('/solicitud_documentos', solicitud);
+  return response.data;
+};
+
+export const postObtenerSolicitudDocumentoPorDespacho = async (params) => {
+  const response = await clienteAxios.post('/solicitud_documentos/search_by', params);
+  return response.data;
+};
+
+export const getUsuariosSolicitudDocumento = async () => {
+  const response = await clienteAxios.get('/solicitud_documentos/get_usuarios');
+  return response.data.data;
+};
+
+export const postFileUpload = async (formData) => {
+  const response = await clienteAxios.post('/file/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+  return response.data;
+};
+
+export const putMandato = async (solicitud) => {
+  const response = await clienteAxiosCloud.put('/mandatos/mandato', solicitud);
+  return response.data;
+};
+
+export const postMandato = async (solicitud) => {
+  const response = await clienteAxios.post('/mandato', solicitud);
+  return response.data;
+};
+
+export const obtenerBancosTEF = async () => {
+  const response = await clienteAxiosCloud.get('/beneficiario/get_bancos');
+  return response.data;
+};
+
+export const getFechaStacking = async (solicitud) => {
+  const response = await clienteAxiosCloud.post('/aduana/CYT_STK', solicitud, {
+    headers: { 'Content-Type': 'application/json' }
+  });
+  return response.data;
+};
+
+export const getContenedorAduana = async (solicitud) => {
+  const response = await clienteAxiosCloud.post('/aduana/CYT_CONTENEDOR', solicitud, {
+    headers: { 'Content-Type': 'application/json' }
+  });
+  return response.data;
+};
+
+export const getCredenciales = async (alias) => {
+  if (typeof alias === 'string' && alias.length > 1) {
+    const response = await clienteAxios.post('/credenciales/search_by', { alias });
+    return response.data;
+  }
+
+  const response = await clienteAxios.post('/credenciales/search_by');
+  return response.data;
+};
+
+export const getCredencialesDin = async () => {
+  const response = await clienteAxios.post('/credenciales_din/search_by');
+  return response.data;
+};
+
+export const getCredencialesBanco = async () => {
+  const response = await clienteAxios.get('/credenciales_pagos');
+  return response.data;
+};
+
+export const getHistorialRobot = async (robot) => {
+  const response = await clienteAxios.post('/despachos/robots_logs', robot);
+  return response.data;
+};
+
+export const getUsuariosGrupo = async () => {
+  const response = await clienteAxiosCloud.get('/grupos_usuarios/usuarios');
+  return response.data.data;
+};
+
+

@@ -5,8 +5,10 @@ import { Grid, Typography, Box } from '@mui/material';
 import QueryBuilderIcon from '@mui/icons-material/QueryBuilder';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function NotificationBox({ notification }) {
+  const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -19,7 +21,7 @@ export default function NotificationBox({ notification }) {
 
   return (
     <Box
-      onClick={() => { if (isVisible) window.location.href = '/tesoreria'; }}
+      onClick={() => { if (isVisible) router.push('/tesoreria'); }}
       sx={{
         backgroundColor: '#FFFFFF',
         color: 'black',

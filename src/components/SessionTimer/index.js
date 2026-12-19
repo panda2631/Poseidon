@@ -2,10 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import Swal from 'sweetalert2';
+import { useRouter } from 'next/navigation';
 import SessionRenewalModal from '@/components/SessionRenewalModal';
 import tenant from '@/tenants';
 
 export default function SessionTimer() {
+  const router = useRouter();
   const [timeLeft, setTimeLeft] = useState(null);
   const [isModalOpen, setModalOpen] = useState(false);
   const [hasTokenExpired, setTokenExpired] = useState(false);
@@ -23,7 +25,7 @@ export default function SessionTimer() {
             title: 'Sesión expirada',
             text: 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.',
             confirmButtonText: 'Aceptar'
-          }).then(() => { window.location.href = tenant.routes.login; });
+          }).then(() => { router.replace(tenant.routes.login); });
         }
         return;
       }
@@ -41,7 +43,7 @@ export default function SessionTimer() {
           title: 'Sesión expirada',
           text: 'Tu sesión ha expirado. Por favor, inicia sesión nuevamente.',
           confirmButtonText: 'Aceptar'
-        }).then(() => { window.location.href = tenant.routes.login; });
+        }).then(() => { router.replace(tenant.routes.login); });
       }
     };
 

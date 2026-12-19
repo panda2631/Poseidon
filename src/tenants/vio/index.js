@@ -47,13 +47,14 @@ const vio = {
     loginBackground: null,
     loginIllustration: null,
     partnerLogo: null,
+    botImage: process.env.NEXT_PUBLIC_BOT_IMAGE_URL || '',
     illustration404: '/static/illustrations/illustration_404.svg'
   },
 
   api: {
     baseURL: process.env.NEXT_PUBLIC_API_URL || '',
     cloudURL: process.env.NEXT_PUBLIC_API_URL_CLOUD || '',
-    apiKey: process.env.NEXT_PUBLIC_API_KEY || ''
+    operatorId: process.env.NEXT_PUBLIC_OPERATOR_ID || ''
   },
 
   storage: {
@@ -71,6 +72,7 @@ const vio = {
 
   auth: {
     sessionDurationMinutes: 60,
+    realmAppId: process.env.NEXT_PUBLIC_REALM_APP_ID || '',
     cytProfileId: '',
     cytAllowedRoutes: [],
     defaultHome: '/home',
@@ -80,6 +82,9 @@ const vio = {
   endpoints: {
     // PLACEHOLDER: definir la URL de autenticación de VIO.
     login: process.env.NEXT_PUBLIC_LOGIN_URL || '',
+    aduanaDocumentsBaseUrl: process.env.NEXT_PUBLIC_ADUANA_DOCUMENTS_URL || '',
+    dinsigadBaseUrl: process.env.NEXT_PUBLIC_DINSIGAD_URL || '',
+    soapBaseUrl: process.env.NEXT_PUBLIC_SOAP_URL || '',
     recover: {
       requestCode: '/usuarios/restablecerPassword/solicitar',
       validateCode: '/usuarios/restablecerPassword/validarCodigo',
@@ -93,6 +98,8 @@ const vio = {
     login: 'Iniciar sesión',
     logout: 'Cerrar sesión',
     welcome: 'Bienvenido',
+    agendaBancariaContactName: '',
+    agendaBancariaContactEmail: '',
     loginPage: {
       metaTitle: 'Iniciar sesión | Workflow VIO',
       welcome: 'Bienvenido',

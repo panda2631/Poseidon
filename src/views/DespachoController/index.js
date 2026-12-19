@@ -13,6 +13,8 @@ import CarpetaDigitalModal from "@/components/gestionOperaciones/CarpetaDigitalM
 import useSelection from "@/hooks/useSelection";
 import useSort from "@/hooks/useSort";
 
+export const container_shadow = { backgroundColor: '#fff', borderRadius: '8px', boxShadow: '0 0 8px rgba(0,0,0,0.08)', p: 2, mb: 2 };
+
 export default function DespachoControllerView() {
   const { numero_despacho } = useParams();
   const [despacho, setDespacho] = useState(null);

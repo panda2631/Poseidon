@@ -1,0 +1,8 @@
+.onHoverGris {
+    transition: background-color .5s;
+}
+
+.onHoverGris:hover {
+    cursor: pointer;
+    background-color: #d1d1d1;
+}

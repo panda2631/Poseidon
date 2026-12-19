@@ -35,7 +35,7 @@ export const DinActionIcon = ({ despacho, disableClick = false, fetchData }) => 
     try {
       Swal.fire({
         html:
-          `<img src="https://systemsweb.net/wp-content/uploads/2021/01/bot.jpg" height="200" style="margin-left: 24%" />` +
+          `<img src="${tenant.assets.botImage}" height="200" style="margin-left: 24%" />` +
           `<h1 style="color: ${tenant.palette.primary.main}">Espere, estamos guardando el documento</h1>` +
           '<br/>',
         showCloseButton: true,

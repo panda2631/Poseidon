@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AgenciaFront Next
 
-## Getting Started
+Aplicación Next.js 14 (App Router) para las agencias `moya` y `vio`. El tenant activo se define con `NEXT_PUBLIC_TENANT` y todo el branding, endpoints y URLs se resuelven desde `src/tenants`.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 20
+- npm
+
+## Desarrollo local
 
 ```bash
+copy .env.example .env.local
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variables importantes:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_TENANT`: `moya` o `vio`.
+- `API_KEY`: key del backend. Es **solo servidor**; no debe llevar prefijo `NEXT_PUBLIC_`.
+- `NEXT_PUBLIC_API_URL` / `NEXT_PUBLIC_API_URL_CLOUD`: URLs internas y de Cloud Functions si se sobrescriben.
+- `NEXT_PUBLIC_LOGIN_URL`, `NEXT_PUBLIC_STORAGE_URL` y URLs de servicios externos por tenant.
+- `NEXT_PUBLIC_OPERATOR_ID`, `NEXT_PUBLIC_APP_VERSION`, `NEXT_PUBLIC_REALM_APP_ID`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Las llamadas del navegador pasan por route handlers del servidor:
 
-## Learn More
+- `/api/backend/*` -> `tenant.api.baseURL`
+- `/api/cloud/*` -> `tenant.api.cloudURL`
+- `/api/auth/login` -> `tenant.endpoints.login`
 
-To learn more about Next.js, take a look at the following resources:
+El proxy agrega el header `api_key` usando `API_KEY` del servidor. Si falta, responde `500` sin llamar al backend. Las variables `NEXT_PUBLIC_*` se incorporan en tiempo de build.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run dev      # desarrollo
+npm run lint     # ESLint (debe terminar sin errores)
+npm run build    # build de producción
+npm start        # servidor Next de producción
+```
 
-## Deploy on Vercel
+Actualmente `npm run lint` termina sin errores y conserva warnings preexistentes de `react-hooks/exhaustive-deps` y `<img>`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Despliegue en App Engine
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El proyecto usa `app.yaml` con runtime Node.js 20 y `next start`; las rutas SSR y los proxies requieren un servidor Node, por lo que el `firebase.json` estático del proyecto CRA legacy no se utiliza aquí.
+
+1. Configura `build_env_variables` y `env_variables` de `app.yaml` con el tenant y las variables públicas necesarias (`moya` o `vio`).
+2. Inyecta `API_KEY` en el despliegue mediante CI/secretos; no guardes el valor real en el repositorio.
+3. Verifica y despliega:
+
+```bash
+npm run lint
+npm run build
+gcloud app deploy app.yaml --project agenciamoya-qa
+```
+
+Para producción usa el proyecto correspondiente (`agenciamoya-1ef6b`) y confirma antes el tenant y las URLs de servicios externos. `NEXT_PUBLIC_*` debe estar presente al compilar porque se inlinea en el bundle cliente.

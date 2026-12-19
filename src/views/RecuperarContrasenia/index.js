@@ -170,11 +170,7 @@ export default function RecuperarContraseniaView() {
     setButtonLoginEnabled(false);
 
     clienteAxiosCloud
-      .post(
-        recoverEndpoints.requestCode,
-        { email: trimmedUser },
-        { headers: { api_key: tenant.api?.apiKey } }
-      )
+      .post(recoverEndpoints.requestCode, { email: trimmedUser })
       .then((result) => {
         setCargando(false);
         setButtonLoginEnabled(true);
@@ -212,11 +208,10 @@ export default function RecuperarContraseniaView() {
 
   const handleSolicitudCambiarContrasenia = () => {
     clienteAxiosCloud
-      .post(
-        recoverEndpoints.changePassword,
-        { email: user.trim(), newPassword: password },
-        { headers: { api_key: tenant.api?.apiKey } }
-      )
+      .post(recoverEndpoints.changePassword, {
+        email: user.trim(),
+        newPassword: password
+      })
       .then((result) => {
         setCargando(false);
         setButtonLoginEnabled(true);
@@ -281,14 +276,10 @@ export default function RecuperarContraseniaView() {
     setButtonLoginEnabled(false);
 
     clienteAxiosCloud
-      .post(
-        recoverEndpoints.validateCode,
-        {
-          email: user.trim(),
-          codigoRestablecer: `${codigoSeguridad[0]}${codigoSeguridad[1]}${codigoSeguridad[2]}${codigoSeguridad[3]}`
-        },
-        { headers: { api_key: tenant.api?.apiKey } }
-      )
+      .post(recoverEndpoints.validateCode, {
+        email: user.trim(),
+        codigoRestablecer: `${codigoSeguridad[0]}${codigoSeguridad[1]}${codigoSeguridad[2]}${codigoSeguridad[3]}`
+      })
       .then((result) => {
         setCargando(false);
         setButtonLoginEnabled(true);

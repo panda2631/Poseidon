@@ -22,6 +22,7 @@ import { LightTooltip } from "@/components/Tooltip/LightTooltip";
 import { postComentario } from "@/api";
 import { useCallback, useEffect, useState } from "react";
 import clienteAxios from "@/config/axios";
+import clienteAxiosCloud from "@/config/axiosCloud";
 import Swal from "sweetalert2";
 import tenant from "@/tenants";
 
@@ -181,7 +182,7 @@ export const CarpetaBlModal = ({ despacho, fetchData, soloIcono, disableClick = 
           }],
         }
 
-        let responseChanges = await clienteAxios.post(`${tenant.api.cloudURL}/GestionDocumentos/add_document_bl`, payload);
+        let responseChanges = await clienteAxiosCloud.post("/GestionDocumentos/add_document_bl", payload);
         Swal.close();
         setLoading(false);
 

@@ -46,6 +46,7 @@ const moya = {
     loginBackground: '/static/brand/login-bg.png',
     loginIllustration: '/static/brand/login-illustration.svg',
     partnerLogo: '/static/brand/partner.svg',
+    botImage: process.env.NEXT_PUBLIC_BOT_IMAGE_URL || 'https://systemsweb.net/wp-content/uploads/2021/01/bot.jpg',
     illustration404: '/static/illustrations/illustration_404.svg'
   },
 
@@ -55,7 +56,7 @@ const moya = {
     cloudURL:
       process.env.NEXT_PUBLIC_API_URL_CLOUD ||
       'https://southamerica-east1-workflow-back.cloudfunctions.net',
-    apiKey: process.env.NEXT_PUBLIC_API_KEY || ''
+    operatorId: process.env.NEXT_PUBLIC_OPERATOR_ID || '60886bc4eacf06000a601be2'
   },
 
   storage: {
@@ -75,6 +76,7 @@ const moya = {
 
   auth: {
     sessionDurationMinutes: 60,
+    realmAppId: process.env.NEXT_PUBLIC_REALM_APP_ID || '',
     cytProfileId: '676d8571f85e4837d7bcdf3e',
     cytAllowedRoutes: [
       '/gestion-cyt',
@@ -90,6 +92,14 @@ const moya = {
     login:
       process.env.NEXT_PUBLIC_LOGIN_URL ||
       'https://usuarios-19466962805.southamerica-west1.run.app/login',
+    aduanaDocumentsBaseUrl:
+      process.env.NEXT_PUBLIC_ADUANA_DOCUMENTS_URL || 'http://comext.aduana.cl:7001',
+    dinsigadBaseUrl:
+      process.env.NEXT_PUBLIC_DINSIGAD_URL ||
+      'https://dinsigad-343617397342.southamerica-west1.run.app',
+    soapBaseUrl:
+      process.env.NEXT_PUBLIC_SOAP_URL ||
+      'https://soap-343617397342.southamerica-west1.run.app',
     recover: {
       requestCode: '/usuarios/restablecerPassword/solicitar',
       validateCode: '/usuarios/restablecerPassword/validarCodigo',
@@ -103,6 +113,8 @@ const moya = {
     login: 'Iniciar sesión',
     logout: 'Cerrar sesión',
     welcome: 'Bienvenido',
+    agendaBancariaContactName: 'Jorge Anibal Moya',
+    agendaBancariaContactEmail: 'jamd@moya.cl',
     loginPage: {
       metaTitle: 'Iniciar sesión | Workflow Moya',
       welcome: 'Bienvenido',

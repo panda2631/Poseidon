@@ -35,7 +35,7 @@ export default function Account() {
 
   const logout = () => {
     clearSession();
-    window.location.href = tenant.routes.login;
+    router.replace(tenant.routes.login);
   };
 
   return (
